@@ -1,0 +1,98 @@
+@font-face { font-family: "Gasoek One"; src: url(/assets/fonts/gasoek-one.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Atkinson Next"; src: url(/assets/fonts/atkinson-next.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+
+:root {
+  --mint: #93d9bc;
+  --navy: #14213f;
+  --tomato: #ee5238;
+  --tomato-side: #a92c1b;
+  --yolk: #ffc629;
+  --yolk-side: #c98a00;
+  --white: #ffffff;
+  --display: "Gasoek One", "Arial Black", sans-serif;
+  --body: "Atkinson Next", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { font: 500 1.125rem/1.5 var(--body); color: var(--navy); background: var(--mint); min-height: 100vh; min-height: 100dvh; }
+a { color: inherit; }
+img { display: block; }
+:focus-visible { outline: 4px solid var(--navy); outline-offset: 5px; }
+
+/* ---- Home: the name, then one big button per game ---- */
+
+.home { display: grid; grid-template-rows: auto 1fr; gap: clamp(1.5rem, 4vh, 3rem);
+  /* Short screens get narrower buttons, so both always fit without scrolling. */
+  max-width: min(1500px, max(56rem, (100dvh - 26rem) * 2.667 + 10rem)); margin: 0 auto; padding: clamp(1.25rem, 4vh, 3rem) clamp(1.25rem, 4vw, 4rem) clamp(3rem, 7vh, 5rem); min-height: 100dvh; }
+.masthead { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .75rem 3rem; }
+.masthead h1 { font: 400 clamp(3.4rem, min(10vw, 16vh), 10rem)/.9 var(--display); letter-spacing: -.02em; margin-left: -.04em; }
+.masthead p { font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.35; max-width: 15em; padding-bottom: .5em; text-wrap: balance; }
+
+.games { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 3vw, 3rem); align-items: start; list-style: none; padding: 0; }
+
+/* A slab with a thick side. Pressing it pushes it down into the page. */
+.slab { --depth: 22px; display: block; text-decoration: none; color: var(--navy);
+  background: var(--face); border-radius: 20px; padding: clamp(10px, 1.1vw, 18px);
+  box-shadow: 0 var(--depth) 0 var(--side); transition: transform .12s ease-out, box-shadow .12s ease-out; }
+.tomato { --face: var(--tomato); --side: var(--tomato-side); }
+.yolk { --face: var(--yolk); --side: var(--yolk-side); }
+.slab:hover, .slab:focus-visible { transform: translateY(8px); box-shadow: 0 calc(var(--depth) - 8px) 0 var(--side); }
+.slab:active { transform: translateY(19px); box-shadow: 0 calc(var(--depth) - 19px) 0 var(--side); }
+.slab img { width: 100%; aspect-ratio: 4/3; height: auto; object-fit: cover; border-radius: 8px; background: #1a1433; }
+.slab-label { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: clamp(.8rem, 1.4vw, 1.3rem) .35rem .25rem; }
+.slab h2 { font: 400 clamp(1.5rem, 2.5vw, 2.5rem)/1.05 var(--display); text-wrap: balance; }
+.slab p { font-weight: 600; line-height: 1.3; margin-top: .3em; }
+.play { flex: none; width: clamp(3rem, 4.6vw, 4.5rem); height: auto; }
+
+@media (max-width: 760px) {
+  .games { grid-template-columns: 1fr; gap: 3rem; }
+  .masthead h1 { font-size: 14.5vw; }
+}
+
+/* ---- A game's page: same color as the button you pressed ---- */
+
+.room { display: flex; flex-direction: column; align-items: center; gap: clamp(.75rem, 2vh, 1.25rem); background: var(--face);
+  padding: clamp(.75rem, 2vh, 1.5rem) clamp(.75rem, 3vw, 2.5rem) 1.5rem; }
+.room > * { width: 100%; max-width: max(320px, calc((100dvh - 15.5rem) * 4 / 3)); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.bar a { font: 400 1.5rem/1 var(--display); text-decoration: none; padding: .4rem 0; }
+.bar a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.bar button { font: 700 1rem/1 var(--body); color: var(--white); background: var(--navy); border: 0; border-radius: 10px; padding: .75rem 1.1rem; cursor: pointer; }
+.bar button:hover { background: #24365f; }
+.screen { aspect-ratio: 4/3; background: #000; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 8px var(--navy); }
+.screen:fullscreen { border-radius: 0; box-shadow: none; max-width: none; }
+.screen iframe { display: block; width: 100%; height: 100%; border: 0; }
+.room h1 { font: 400 clamp(1.5rem, 3vw, 2.1rem)/1.1 var(--display); margin-top: .5rem; }
+.keys { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; padding: 0; list-style: none; font-weight: 600; }
+kbd { display: inline-block; font: 700 .95rem/1 var(--body); color: var(--navy); background: var(--white); border-radius: 6px; padding: .35rem .55rem; box-shadow: 0 3px 0 var(--navy); margin-right: .25rem; }
+
+/* On-screen buttons, only where there is no keyboard to press. */
+.pad { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .keys, .bar button { display: none; }
+  .pad { display: flex; justify-content: space-between; align-items: center; gap: 1rem; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .dirs { display: grid; grid-template: repeat(3, 3.6rem) / repeat(3, 3.6rem); }
+  .dirs [data-code=ArrowUp] { grid-area: 1/2; } .dirs [data-code=ArrowLeft] { grid-area: 2/1; }
+  .dirs [data-code=ArrowRight] { grid-area: 2/3; } .dirs [data-code=ArrowDown] { grid-area: 3/2; }
+  .acts { display: grid; grid-template-columns: repeat(2, auto); gap: .7rem; }
+  .pad button { font: 700 1rem/1 var(--body); color: var(--white); background: var(--navy); border: 0; border-radius: 12px; min-width: 3.6rem; min-height: 3.6rem; padding: 0 .8rem; touch-action: none; }
+  .pad button.down { background: var(--white); color: var(--navy); }
+}
+@media (hover: none) and (pointer: coarse) and (orientation: landscape) {
+  .room { position: relative; padding: .5rem; }
+  .room > * { max-width: none; }
+  .room .bar { position: absolute; left: .8rem; top: .3rem; width: auto; }
+  .bar a { font-size: 1rem; }
+  .room h1 { display: none; }
+  .room .screen { width: auto; height: calc(100dvh - 1rem); }
+  .pad { position: absolute; left: 0; right: 0; bottom: 1rem; padding: 0 .6rem; pointer-events: none; }
+  .pad button { pointer-events: auto; min-width: 2.9rem; min-height: 2.9rem; padding: 0 .5rem; font-size: .85rem; }
+  .dirs { grid-template: repeat(3, 2.9rem) / repeat(3, 2.9rem); }
+  .acts { grid-template-columns: auto; }
+}
+
+.lost { padding: 12vh 6vw; }
+.lost h1 { font: 400 clamp(2.5rem, 8vw, 6rem)/1 var(--display); margin-bottom: 1rem; }
+
+@media (prefers-reduced-motion: reduce) { .slab { transition: none; } }
